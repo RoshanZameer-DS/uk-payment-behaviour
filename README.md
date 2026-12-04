@@ -51,6 +51,11 @@ python src/run_analysis.py
 
 Outputs go to `results/`: `results.json`, `forecast.png`, `decision.png`. Library versions affect the last decimals.
 
+## On Kaggle
+
+- Notebook (reads the cleaned copy of the data, same results): https://www.kaggle.com/code/roshanrz/uk-payment-behaviour-wait-or-take-cash-now . Its source is `kaggle/make_nb.py`, which writes `kaggle/uk-payment-behaviour.ipynb`.
+- Dataset (free-text columns removed, 43 columns): https://www.kaggle.com/datasets/roshanrz/uk-payment-practices-reports-ogl-v3-0
+
 ## About this project
 
 Built with AI assistance (Claude); I reviewed the code and own the decisions. One fix was made after a first run crashed (two free-text columns had parsed to empty); no assumption or result was changed afterwards.
