@@ -7,7 +7,7 @@ It forecasts each buyer's next half-year "average days to pay", then prices the 
 ## What the data is (and is not)
 
 - **Source:** UK Payment Practices Reports, UK Department for Business and Trade, official export at https://check-payment-practices.service.gov.uk/export/csv/ . *Contains public sector information licensed under the Open Government Licence v3.0. (c) Crown copyright.*
-- 117,165 rows in the file I used (live export, downloaded 2026-12-04), one row per company per six-month reporting period, 2017 to 2026. Companies and legal entities only, no individuals.
+- 117,165 rows in the file I used (live export, downloaded 2026-12-04), one row per company per six-month reporting period, 2017 to 2026. Rows are companies and legal entities. The official file's free-text columns (payment terms, dispute-resolution process and similar) also contain e-mail addresses, phone numbers and names of individuals, so the Kaggle copy of this data has those columns removed. This repo does not include the data, and the analysis uses none of the free text except whether a payment-terms-change note exists.
 - Figures are **self-reported company-level averages**, not invoices. A supplier's own invoice can pay earlier or later than the buyer's average. The data has no company size, sector or supplier information.
 - The file contains entry errors (for example an "average time to pay" of 4.3 million days). Every row I dropped is counted in `results/results.json` under `cleaning` (117,165 rows in, 106,347 clean filings from 9,609 companies).
 - I do not name individual companies anywhere in this project: the numbers are self-reported and I did not verify any of them.
