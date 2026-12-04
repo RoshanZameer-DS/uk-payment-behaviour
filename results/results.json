@@ -1,0 +1,218 @@
+{
+  "assumptions": {
+    "fee": 0.01,
+    "annual_cost_of_funds": 0.1
+  },
+  "cleaning": {
+    "rows_in_file": 117165,
+    "dropped_bad_dates": 22,
+    "dropped_odd_period_length": 582,
+    "dropped_missing_company_or_days": 9528,
+    "dropped_days_outside_0_365_entry_errors": 49,
+    "dropped_buckets_not_summing_to_100": 177,
+    "dropped_duplicate_company_period_kept_latest_filing": 460,
+    "clean_filings": 106347,
+    "companies": 9609,
+    "pairs_before_gap_filter": 96738,
+    "forecast_pairs": 94623,
+    "train_pairs": 66525,
+    "test_pairs": 18523,
+    "test_companies": 6164
+  },
+  "forecast_metrics_test": {
+    "naive: same as last filing": {
+      "MAE_days": 4.45370620309885,
+      "R2": 0.6843342532258877
+    },
+    "average of last two filings": {
+      "MAE_days": 4.455784700102575,
+      "R2": 0.7287841566450228
+    },
+    "ridge regression": {
+      "MAE_days": 4.738305164668925,
+      "R2": 0.7245942801597498
+    },
+    "gradient boosting": {
+      "MAE_days": 4.2636616565227206,
+      "R2": 0.741396422495713
+    },
+    "train mean (no information)": {
+      "MAE_days": 13.794541016406612,
+      "R2": -0.011412403126466186
+    }
+  },
+  "bootstrap_gb_vs_naive": {
+    "mae_gb_minus_naive_days": -0.1907704536300555,
+    "ci95": [
+      -0.2568173877333861,
+      -0.12876100926602171
+    ]
+  },
+  "by_test_year": {
+    "2025": {
+      "n": 11082,
+      "naive_MAE": 4.512001443782711,
+      "gb_MAE": 4.360473779698748
+    },
+    "2026": {
+      "n": 7441,
+      "naive_MAE": 4.3668861712135465,
+      "gb_MAE": 4.119477817114477
+    }
+  },
+  "decision": {
+    "break_even_days": 36.5,
+    "cost_per_100_invoice": {
+      "never take cash now (always wait)": 0.9399347275767485,
+      "always take cash now": 1.0,
+      "forecast = last filing": 0.7973049426148461,
+      "forecast = gradient boosting": 0.796910024486403,
+      "oracle (knows the real days)": 0.7801984796391602
+    },
+    "share_taken_now": {
+      "never take cash now (always wait)": 0.0,
+      "always take cash now": 1.0,
+      "forecast = last filing": 0.3803379582141122,
+      "forecast = gradient boosting": 0.37148410084759487,
+      "oracle (knows the real days)": 0.37693678129892566
+    },
+    "best_fixed_policy_cost": 0.9399347275767485,
+    "gb_saving_vs_best_fixed_per_100": 0.14302470309034543,
+    "gb_saving_vs_naive_per_100": 0.00039491812844305585,
+    "oracle_gap_closed_by_gb_pct": 89.53803844586841,
+    "per_1m_annual_invoicing_gb_vs_best_fixed_gbp": 1430.2470309034543
+  },
+  "sensitivity": {
+    "fees": [
+      0.005,
+      0.0075,
+      0.01,
+      0.015,
+      0.02
+    ],
+    "rates": [
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.2
+    ],
+    "gb_saving_vs_best_fixed_per_100": [
+      [
+        0.0676,
+        0.0424,
+        0.0118,
+        0.001,
+        0.0
+      ],
+      [
+        0.0322,
+        0.1323,
+        0.0566,
+        0.0079,
+        0.0013
+      ],
+      [
+        0.0177,
+        0.0784,
+        0.143,
+        0.0328,
+        0.0071
+      ],
+      [
+        0.01,
+        0.0483,
+        0.1352,
+        0.0849,
+        0.0236
+      ],
+      [
+        0.0053,
+        0.0266,
+        0.0766,
+        0.2145,
+        0.0826
+      ],
+      [
+        0.0013,
+        0.0116,
+        0.0354,
+        0.1567,
+        0.286
+      ]
+    ],
+    "gb_saving_vs_naive_per_100": [
+      [
+        0.0,
+        0.0005,
+        0.0007,
+        0.0011,
+        0.0012
+      ],
+      [
+        0.0001,
+        0.0001,
+        0.0007,
+        0.0009,
+        0.0014
+      ],
+      [
+        0.0005,
+        0.0002,
+        0.0004,
+        0.0011,
+        0.0016
+      ],
+      [
+        0.0004,
+        0.0001,
+        0.0001,
+        0.001,
+        0.0015
+      ],
+      [
+        0.001,
+        0.0007,
+        0.0004,
+        0.0006,
+        0.0009
+      ],
+      [
+        0.0006,
+        0.0005,
+        0.001,
+        0.0003,
+        0.0008
+      ]
+    ]
+  },
+  "descriptive": {
+    "latest_filers_2025H2_on": 6179,
+    "median_days_latest": 31.0,
+    "share_avg_over_30_days": 0.5180449910988834,
+    "share_avg_over_45_days": 0.216378054701408,
+    "share_with_more_than_5pct_over_60_days": 0.475157792523062,
+    "pearson_prev_days_vs_days_test": 0.8397462984358719,
+    "share_test_with_change_over_10_days": 0.09323543702424013
+  },
+  "permutation_importance_MAE_days": {
+    "prev_days": 11.928223239343641,
+    "prev_p30": 0.5559364115523744,
+    "prev_terms_cap": 0.22320755151027072,
+    "prev_p60p": 0.1083417074214772,
+    "prev_p60": 0.02189299332846595,
+    "prev_terms_max": 0.012019722055957693,
+    "prev_late_terms": 0.009122045035141468,
+    "prev_period_days": 0.005500745412239105,
+    "prev_scf": 0.0037412707707407122,
+    "prev_terms_min": 0.0033078405870279326,
+    "gap": 0.0019093918951940125,
+    "prev_codes": 0.0014036744800902667,
+    "prev_einv": 0.00030772233686704453,
+    "n_prior": 0.00018171922088416892,
+    "prev_terms_changed": 5.621507519038005e-06,
+    "prev_regime": 0.0,
+    "prev_dispute": -6.1925548966002e-05
+  }
+}
