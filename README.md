@@ -1,5 +1,7 @@
 # UK Payment Behaviour: Who Pays Late, and Is It Worth Taking Cash Now?
 
+**Live app:** [https://uk-payment-behaviour.streamlit.app/](https://uk-payment-behaviour.streamlit.app/) (set your own assumptions and watch the decision change).
+
 Large UK companies must publish how long they take to pay their suppliers. This project uses that open data to answer a treasury question: **given what a buyer did last half-year, should a supplier wait for the money or take cash now at a fee?**
 
 It forecasts each buyer's next half-year "average days to pay", then prices the wait-or-take-cash decision against an assumed fee and cost of funds, and tests everything on a later time period than the model was trained on.
