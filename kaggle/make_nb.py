@@ -16,7 +16,7 @@ Contains public sector information licensed under the Open Government Licence v3
 
 **Method in one line.** Pair each filing with the same company's next filing, train on earlier pairs, test on later ones (no shuffling), compare against "same as last time", then put a price on the decision.
 
-*Built with AI assistance (Claude). I review the code and own the decisions. Cost of funds and fee below are assumptions, not data.*
+*Cost of funds and fee below are assumptions, not data.*
 """)
 
 code("""
