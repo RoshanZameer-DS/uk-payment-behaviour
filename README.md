@@ -60,4 +60,4 @@ Outputs go to `results/`: `results.json`, `forecast.png`, `decision.png`. Librar
 
 ## About this project
 
-Built with AI assistance (Claude); I reviewed the code and own the decisions. One fix was made after a first run crashed (two free-text columns had parsed to empty); no assumption or result was changed afterwards.
+I reviewed the code and own the decisions. One fix was made after a first run crashed (two free-text columns had parsed to empty); no assumption or result was changed afterwards.
