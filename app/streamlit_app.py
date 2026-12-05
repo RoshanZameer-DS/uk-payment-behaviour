@@ -202,5 +202,5 @@ with tab_about:
 - **Why only three columns here:** the app ships the test-period forecasts, not the raw data (which holds
   company names and free text). Company identifiers are not in the app's data file.
 
-[Code]({REPO}) · [Kaggle notebook]({NOTEBOOK}) · Built by Roshan Zameer with AI tools (ChatGPT, Claude); numbers come from the repository.
+[Code]({REPO}) · [Kaggle notebook]({NOTEBOOK}) · Numbers come from the repository.
         """)
