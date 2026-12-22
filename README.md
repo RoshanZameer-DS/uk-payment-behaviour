@@ -36,13 +36,6 @@ It forecasts each buyer's next half-year "average days to pay", then prices the 
 - **The saving is fragile.** It depends on where the break-even lands relative to where buyers cluster (many pay near 30 or 60 days). The sensitivity grid in `results/decision.png` runs from about 0 to 0.29 per 100 across plausible fees and costs of funds.
 - **Rough picture of the population (latest filers, 6,179 companies):** median 31 days; 52% average more than 30 days; 22% more than 45; 48% report more than 5% of invoices paid after 60 days.
 
-## What this does not show
-
-- No invoice-level accuracy and nothing about SAP clearing: it works on averages.
-- The "oracle" in the decision chart knows the buyer's real *average*, so it ignores noise on a single invoice. Real savings would be lower.
-- The fee and cost of funds are assumptions. Change them in `src/run_analysis.py`.
-- Averages by large companies that file reports are not the behaviour of the whole market.
-
 ## Reproduce
 
 ```
